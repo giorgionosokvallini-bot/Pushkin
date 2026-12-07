@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александр Пушкин — Личная страница и подробная биография</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts (Кириллица: Playfair Display, PT Serif, Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF7F2',
+                        paperDark: '#F2ECE1',
+                        paperCard: '#FFFFFF',
+                        ink: '#1F1D1A',
+                        inkSoft: '#4A453F',
+                        muted: '#7A7268',
+                        burgundy: '#7C232D',
+                        burgundyDark: '#5E1820',
+                        bronze: '#B89B72',
+                        bronzeLight: '#D9C8AE',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"PT Serif"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #1F1D1A;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Editorial Shimmer Placeholder for loading real images */
+        .img-shimmer {
+            background: linear-gradient(90deg, #EFE9DE 25%, #F8F5EF 50%, #EFE9DE 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Smooth image fade-in once loaded */
+        .wiki-img {
+            opacity: 0;
+            transition: opacity 0.45s ease, transform 0.5s ease;
+        }
+        .wiki-img.loaded {
+            opacity: 1;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2ECE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C7B293;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7C232D;
+        }
+
+        /* Active chapter link styling */
+        .chapter-nav-link.active {
+            color: #7C232D;
+            font-weight: 600;
+            border-color: #7C232D;
+            background-color: rgba(124, 35, 45, 0.06);
+        }
+
+        /* Hide horizontal scrollbar on mobile chapter strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-paper">
+
+    <!-- ==================== READING PROGRESS BAR ==================== -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-paperDark/80">
+        <div id="readingProgress" class="h-full bg-burgundy transition-all duration-100" style="width: 0%;"></div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-bronzeLight/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-full bg-burgundy text-paper flex items-center justify-center font-display font-bold text-base tracking-wide shadow-sm group-hover:bg-burgundyDark transition-colors">
+                        АП
+                    </div>
+                    <div>
+                        <span class="block font-display font-bold text-lg sm:text-xl text-ink leading-tight group-hover:text-burgundy transition-colors">
+                            Александр Пушкин
+                        </span>
+                        <span class="block text-[11px] uppercase tracking-wider text-muted">
+                            Личный блог • 1799–1837
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-inkSoft">
+                    <a href="#top" class="hover:text-burgundy transition-colors">Профиль</a>
+                    <a href="#biography" class="hover:text-burgundy transition-colors">Биография (9 глав)</a>
+                    <a href="#gallery" class="hover:text-burgundy transition-colors">Картины и места</a>
+                    <a href="#circle" class="hover:text-burgundy transition-colors">Близкий круг</a>
+                    <a href="#guestbook" class="px-4 py-2 rounded-full bg-burgundy text-paper hover:bg-burgundyDark transition-colors shadow-sm">
+                        Написать автору
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-ink hover:bg-paperDark transition-colors" aria-label="Меню">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-paper border-b border-bronzeLight/60 px-4 pt-2 pb-4 space-y-1 text-sm font-medium">
+            <a href="#top" class="block px-3 py-2.5 rounded-lg hover:bg-paperDark text-ink">Профиль</a>
+            <a href="#biography" class="block px-3 py-2.5 rounded-lg hover:bg-paperDark text-ink">Биография (9 глав)</a>
+            <a href="#gallery" class="block px-3 py-2.5 rounded-lg hover:bg-paperDark text-ink">Картины и места</a>
+            <a href="#circle" class="block px-3 py-2.5 rounded-lg hover:bg-paperDark text-ink">Близкий круг</a>
+            <a href="#guestbook" class="block px-3 py-2.5 rounded-lg bg-burgundy text-paper text-center mt-2">Написать автору</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO PROFILE SECTION ==================== -->
+    <section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20">
+        <div class="bg-paperCard rounded-2xl border border-bronzeLight/70 shadow-sm overflow-hidden p-6 sm:p-10 lg:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Left: Real Kiprensky Portrait -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative w-full max-w-sm aspect-[4/5] rounded-2xl overflow-hidden border-2 border-bronze/50 shadow-lg img-shimmer cursor-pointer group"
+                         onclick="openLightboxByKey('kiprensky')">
+                        <img data-media-key="kiprensky"
+                             alt="Портрет А. С. Пушкина работы Ореста Кипренского, 1827"
+                             class="wiki-img w-full h-full object-cover object-top group-hover:scale-[1.03]">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-4 text-paper opacity-95">
+                            <p class="text-xs font-medium tracking-wide">О. Кипренский, 1827 • Третьяковская галерея</p>
+                            <p class="text-[11px] text-bronzeLight mt-0.5">Нажмите, чтобы увеличить</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Bio Intro, Status Switcher & Key Numbers -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paperDark text-burgundy text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-burgundy animate-pulse"></span>
+                        Личная страница поэта
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="font-display font-bold text-4xl sm:text-5xl text-ink tracking-tight leading-tight">
+                            Александр Пушкин
+                        </h1>
+                        <p class="text-sm sm:text-base text-muted font-medium">
+                            Поэт, прозаик, драматург, издатель «Современника» • Москва / Петербург / Михайловское
+                        </p>
+                    </div>
+
+                    <p class="font-serif text-base sm:text-lg leading-relaxed text-inkSoft">
+                        Привет! Если уж в XXI веке у каждого есть своя страница в интернете, то почему бы не завести её и мне? За двести лет вокруг моего имени накопилось столько школьных мифов и бронзового пафоса, что пора рассказать всё самому — спокойно, честно и без лишней торжественности. Здесь вся моя жизнь: от московского детства и лицейских проказ до Болдинской осени, любви, долгов, друзей и последних дней на Мойке.
+                    </p>
+
+                    <!-- Interactive Status Switcher -->
+                    <div class="bg-paper rounded-xl border border-bronzeLight/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-muted block">
+                                Текущий статус
+                            </span>
+                            <p id="statusText" class="font-serif italic text-base sm:text-lg text-ink font-medium">
+                                «Сейчас в Болдине — жду, пока снимут карантин, и дописываю восьмую главу „Онегина“»
+                            </p>
+                        </div>
+                        <button id="switchStatusBtn" class="shrink-0 px-4 py-2 rounded-lg bg-ink text-paper hover:bg-burgundy transition-colors text-xs sm:text-sm font-medium cursor-pointer flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Другой период
+                        </button>
+                    </div>
+
+                    <!-- Key Facts in Numbers -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                        <div class="p-3.5 rounded-xl bg-paper border border-bronzeLight/60 text-center">
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-burgundy">37</span>
+                            <span class="text-xs text-muted mt-0.5 block">лет жизни</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-paper border border-bronzeLight/60 text-center">
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-burgundy">780+</span>
+                            <span class="text-xs text-muted mt-0.5 block">стихотворений</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-paper border border-bronzeLight/60 text-center">
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-burgundy">21</span>
+                            <span class="text-xs text-muted mt-0.5 block">вызов на дуэль</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-paper border border-bronzeLight/60 text-center">
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-burgundy">4</span>
+                            <span class="text-xs text-muted mt-0.5 block">детей</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FULL BIOGRAPHY (9 CHAPTERS) ==================== -->
+    <section id="biography" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="max-w-2xl mb-10 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-widest text-burgundy">Автобиография от первого лица</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Большая биография в 9 главах</h2>
+            <p class="text-inkSoft text-base">
+                Вся моя жизнь шаг за шагом — с реальными картинами, фотографиями мест, где я жил и писал, и короткими заметками на полях.
+            </p>
+        </div>
+
+        <!-- Mobile Horizontal Chapter Strip -->
+        <div class="lg:hidden sticky top-16 z-30 -mx-4 px-4 py-3 bg-paper/95 backdrop-blur-md border-y border-bronzeLight/60 mb-8">
+            <div id="mobileChapterNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Desktop Sticky Sidebar Table of Contents -->
+            <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+                <div class="bg-paperCard rounded-2xl border border-bronzeLight/70 p-4 shadow-sm">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-muted px-3 pb-3 border-b border-bronzeLight/50">
+                        Оглавление
+                    </h3>
+                    <nav id="desktopChapterNav" class="mt-2 space-y-1">
+                        <!-- Populated by JS -->
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Chapters Container -->
+            <div id="chaptersContainer" class="lg:col-span-9 space-y-12">
+                <!-- 9 Full Chapters Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY: PAINTINGS & REAL PLACES ==================== -->
+    <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-t border-bronzeLight/60 mt-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div class="max-w-2xl space-y-2">
+                <span class="text-xs font-semibold uppercase tracking-widest text-burgundy">Визуальный архив</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Галерея: картины и реальные места</h2>
+                <p class="text-inkSoft text-base">
+                    Настоящие полотна мастеров и современные фотографии усадеб, лицея и квартиры на Мойке. Нажмите на любое изображение, чтобы открыть его крупно.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="inline-flex flex-wrap gap-2 bg-paperDark p-1.5 rounded-xl border border-bronzeLight/60 self-start">
+                <button data-filter="all" class="gallery-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-ink text-paper shadow-sm cursor-pointer">
+                    Все
+                </button>
+                <button data-filter="art" class="gallery-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-inkSoft hover:text-ink cursor-pointer">
+                    Портреты и картины
+                </button>
+                <button data-filter="place" class="gallery-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-inkSoft hover:text-ink cursor-pointer">
+                    Реальные места
+                </button>
+            </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== CLOSE CIRCLE («БЛИЗКИЙ КРУГ») ==================== -->
+    <section id="circle" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-t border-bronzeLight/60">
+        <div class="max-w-2xl mb-10 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-widest text-burgundy">Люди, определившие мою судьбу</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Близкий круг</h2>
+            <p class="text-inkSoft text-base">
+                Те, без кого моя жизнь и литература были бы совсем другими — от верных друзей и любимой жены до самого императора.
+            </p>
+        </div>
+
+        <div id="circleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== GUESTBOOK («НАПИСАТЬ АЛЕКСАНДРУ СЕРГЕЕВИЧУ») ==================== -->
+    <section id="guestbook" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-t border-bronzeLight/60">
+        <div class="max-w-2xl mb-10 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-widest text-burgundy">Комментарии блога</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Написать Александру Сергеевичу</h2>
+            <p class="text-inkSoft text-base">
+                Оставьте вопрос, привет или замечание — отвечу лично и по делу. Все ваши записи сохраняются в браузере.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Form -->
+            <div class="lg:col-span-5 bg-paperCard rounded-2xl border border-bronzeLight/70 p-6 sm:p-8 shadow-sm">
+                <h3 class="font-display font-bold text-2xl text-ink mb-5">Новое сообщение</h3>
+                <form id="guestbookForm" class="space-y-4">
+                    <div>
+                        <label for="guestName" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                            Как вас зовут
+                        </label>
+                        <input type="text" id="guestName" placeholder="Например: Алексей или Мария"
+                               class="w-full px-4 py-2.5 rounded-xl bg-paper border border-bronzeLight text-ink placeholder-muted/60 focus:outline-none focus:border-burgundy focus:ring-1 focus:ring-burgundy transition-colors text-sm">
+                    </div>
+                    <div>
+                        <label for="guestMessage" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                            Ваш вопрос или комментарий
+                        </label>
+                        <textarea id="guestMessage" rows="4" placeholder="Спросите про стихи, учёбу, любовь, осень, книги, работу или дуэли..."
+                                  class="w-full px-4 py-2.5 rounded-xl bg-paper border border-bronzeLight text-ink placeholder-muted/60 focus:outline-none focus:border-burgundy focus:ring-1 focus:ring-burgundy transition-colors text-sm resize-none"></textarea>
+                    </div>
+                    <p id="formError" class="hidden text-xs font-semibold text-burgundy"></p>
+                    <button type="submit" class="w-full py-3 px-6 rounded-xl bg-burgundy hover:bg-burgundyDark text-paper font-semibold text-sm tracking-wide shadow-sm transition-colors cursor-pointer">
+                        Отправить сообщение
+                    </button>
+                </form>
+            </div>
+
+            <!-- Comments Feed -->
+            <div id="guestbookList" class="lg:col-span-7 space-y-5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-bronzeLight/70 bg-paperDark/70 py-10 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+            <div>
+                <span class="font-display font-bold text-ink text-base">Александр Сергеевич Пушкин</span>
+                <span class="mx-2">•</span>
+                <span>1799–1837</span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-right">
+                Изображения загружаются из открытых архивов Википедии и Wikimedia Commons.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX MODAL ==================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/90 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="bg-paperCard rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-bronze/50 relative">
+            <button id="closeLightboxBtn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ink/80 hover:bg-burgundy text-paper flex items-center justify-center transition-colors cursor-pointer text-lg font-bold" aria-label="Закрыть">
+                ✕
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-7 bg-ink flex items-center justify-center min-h-[280px] sm:min-h-[400px] p-2 sm:p-4">
+                    <img id="lightboxImg" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded-lg">
+                </div>
+                <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-4 bg-paper">
+                    <span id="lightboxBadge" class="inline-block self-start px-3 py-1 rounded-full bg-paperDark text-burgundy text-xs font-semibold uppercase tracking-wider"></span>
+                    <h3 id="lightboxTitle" class="font-display font-bold text-2xl text-ink leading-snug"></h3>
+                    <p id="lightboxMeta" class="text-xs font-medium text-muted"></p>
+                    <div class="pt-3 border-t border-bronzeLight/70">
+                        <span class="block text-[11px] uppercase tracking-wider font-semibold text-burgundy mb-1.5">
+                            Комментарий Пушкина:
+                        </span>
+                        <p id="lightboxComment" class="font-serif text-sm sm:text-base text-inkSoft leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // =========================================================================
+        // 1. REAL MEDIA REGISTRY (Wikipedia Titles + Wikimedia Commons Fallbacks)
+        // =========================================================================
+        const mediaRegistry = {
+            kiprensky: {
+                wikiTitle: 'Портрет А. С. Пушкина (картина Кипренского)',
+                commonsQuery: 'Kiprensky Pushkin portrait 1827',
+                type: 'art',
+                title: 'Портрет А. С. Пушкина (О. Кипренский)',
+                meta: '1827 год • Холст, масло • Третьяковская галерея',
+                comment: '«Себя как в зеркале я вижу, но это зеркало мне льстит». Орест Кипренский накинул мне на плечо шотландский плед на манер Байрона и приписал сзади Музу с лирой. Вышло очень парадно — друзья до сих пор считают этот портрет лучшим.'
+            },
+            tropinin: {
+                wikiTitle: 'Портрет А. С. Пушкина (картина Тропинина)',
+                commonsQuery: 'Tropinin Pushkin portrait 1827',
+                type: 'art',
+                title: 'Портрет А. С. Пушкина в домашнем халате (В. Тропинин)',
+                meta: '1827 год • Холст, масло • Всероссийский музей А. С. Пушкина',
+                comment: 'А вот здесь я настоящий, без всякого парада — в домашнем халате, с расстёгнутым воротом и любимым перстнем-талисманом на пальце. Василий Андреевич писал меня в Москве, в спокойной домашней обстановке.'
+            },
+            lyceumPhoto: {
+                wikiTitle: 'Царскосельский лицей',
+                commonsQuery: 'Tsarskoye Selo Lyceum building photo',
+                type: 'place',
+                title: 'Царскосельский лицей (современное фото)',
+                meta: 'г. Пушкин (Царское Село) • Реальная фотография здания',
+                comment: 'Шесть лучших лет моей юности прошли за этими стенами. Моя комната № 14 была совсем крошечной — кровать, комод, конторка для письма, — а через тонкую перегородку жил мой лучший друг Иван Пущин.'
+            },
+            repinExam: {
+                wikiTitle: 'Пушкин на лицейском экзамене',
+                commonsQuery: 'Repin Pushkin exam Derzhavin',
+                type: 'art',
+                title: 'Пушкин на лицейском экзамене 8 января 1815 года (И. Репин)',
+                meta: '1911 год • Холст, масло • Всероссийский музей А. С. Пушкина',
+                comment: 'Тот самый экзамен, когда я читал «Воспоминания в Царском Селе». Старик Державин сначала дремал, но на моих стихах ожил, расплакался и хотел меня обнять. А я от смущения просто убежал из зала.'
+            },
+            aivazovskySea: {
+                wikiTitle: 'Прощание Пушкина с морем',
+                commonsQuery: 'Aivazovsky Repin Pushkin sea',
+                type: 'art',
+                title: 'Прощание Пушкина с морем (И. Айвазовский и И. Репин)',
+                meta: '1877 год • Холст, масло • Всероссийский музей А. С. Пушкина',
+                comment: 'Море — это «свободная стихия». Южная ссылка была наказанием, но Кавказ, Крым и Одесса подарили мне столько впечатлений, что хватило на несколько поэм и начало «Онегина».'
+            },
+            mikhailovskoePhoto: {
+                wikiTitle: 'Михайловское (музей-заповедник)',
+                commonsQuery: 'Mikhaylovskoye Pushkin estate house',
+                type: 'place',
+                title: 'Усадьба Михайловское (современное фото)',
+                meta: 'Псковская область • Реальная фотография дома-музея',
+                comment: 'Два года я провёл здесь в ссылке — среди сосен, озёр и зимних метелей. Поначалу было тоскливо, но именно в этой тишине родились «Борис Годунов» и лучшие главы «Евгения Онегина».'
+            },
+            geMikhailovskoe: {
+                wikiTitle: 'Пушкин в селе Михайловском',
+                commonsQuery: 'Nikolai Ge Pushkin Mikhaylovskoye',
+                type: 'art',
+                title: 'Пушкин и Пущин в Михайловском (Н. Ге)',
+                meta: '1875 год • Холст, масло • Харьковский художественный музей',
+                comment: '11 января 1825 года — один из самых счастливых дней моей жизни. Ко мне в глушь, не побоявшись надзора, примчался на санях Иван Пущин с бутылкой шампанского и рукописью «Горя от ума».'
+            },
+            boldinoPhoto: {
+                wikiTitle: 'Большое Болдино',
+                commonsQuery: 'Bolshoye Boldino Pushkin house',
+                type: 'place',
+                title: 'Усадьба Большое Болдино (современное фото)',
+                meta: 'Нижегородская область • Реальная фотография усадьбы',
+                comment: 'Приехал сюда осенью 1830 года на пару недель уладить дела перед свадьбой — и застрял на три месяца из-за холерного карантина. Зато написал здесь столько, сколько иные не пишут за всю жизнь.'
+            },
+            goncharova: {
+                wikiTitle: 'Гончарова, Наталья Николаевна',
+                commonsQuery: 'Natalia Goncharova Brullov portrait',
+                type: 'art',
+                title: 'Наталья Николаевна Гончарова (акварель А. Брюллова)',
+                meta: '1831–1832 годы • Акварель • Всероссийский музей А. С. Пушкина',
+                comment: 'Моя Наташа, моя Мадонна. Я влюбился в неё с первого взгляда на московском балу, когда ей было шестнадцать, и два года добивался её руки. Она подарила мне четверых прекрасных детей.'
+            },
+            moikaPhoto: {
+                wikiTitle: 'Музей-квартира А. С. Пушкина (Санкт-Петербург)',
+                commonsQuery: 'Moika 12 Pushkin museum Saint Petersburg',
+                type: 'place',
+                title: 'Дом-музей на набережной Мойки, 12 (современное фото)',
+                meta: 'Санкт-Петербург • Реальная фотография дома',
+                comment: 'Наша последняя петербургская квартира. Просторный кабинет с огромной библиотекой, где я работал над «Современником» и историей Петра — и где простился со своими книгами в январе 1837 года.'
+            },
+            naumovDuel: {
+                wikiTitle: 'Дуэль Пушкина с Дантесом',
+                commonsQuery: 'Naumov Pushkin duel painting',
+                type: 'art',
+                title: 'Дуэль Пушкина с Дантесом на Чёрной речке (А. Наумов)',
+                meta: '1884 год • Холст, масло • Всероссийский музей А. С. Пушкина',
+                comment: '27 января 1837 года, окраина Петербурга. Холодный снежный вечер, после которого русская поэзия навсегда изменилась.'
+            },
+            // Close Circle Portraits
+            pushchin: {
+                wikiTitle: 'Пущин, Иван Иванович',
+                commonsQuery: 'Ivan Pushchin portrait',
+                type: 'person',
+                title: 'Иван Иванович Пущин',
+                meta: '1798–1859 • Лицейский друг, декабрист',
+                comment: 'Мой первый друг, мой друг бесценный. Человек редкой порядочности и смелости.'
+            },
+            zhukovsky: {
+                wikiTitle: 'Жуковский, Василий Андреевич',
+                commonsQuery: 'Vasily Zhukovsky portrait',
+                type: 'person',
+                title: 'Василий Андреевич Жуковский',
+                meta: '1783–1852 • Поэт, старший друг и наставник',
+                comment: 'Человек с золотым сердцем. Именно он подарил мне портрет с надписью «Победителю-ученику от побеждённого учителя» и не раз спасал меня в трудные минуты.'
+            },
+            gogol: {
+                wikiTitle: 'Гоголь, Николай Васильевич',
+                commonsQuery: 'Nikolai Gogol portrait',
+                type: 'person',
+                title: 'Николай Васильевич Гоголь',
+                meta: '1809–1852 • Писатель, драматург',
+                comment: 'Удивительный талант и мастер смеха сквозь слёзы. С ним невозможно не хохотать — я с радостью отдал ему сюжеты «Ревизора» и «Мёртвых душ».'
+            },
+            derzhavin: {
+                wikiTitle: 'Державин, Гавриил Романович',
+                commonsQuery: 'Gavrila Derzhavin portrait',
+                type: 'person',
+                title: 'Гавриил Романович Державин',
+                meta: '1743–1816 • Великий русский поэт',
+                comment: '«Старик Державин нас заметил и, в гроб сходя, благословил». Встреча с ним на лицейском экзамене стала для меня главным творческим благословением.'
+            },
+            nicholasI: {
+                wikiTitle: 'Николай I',
+                commonsQuery: 'Nicholas I of Russia portrait',
+                type: 'person',
+                title: 'Император Николай I',
+                meta: '1796–1855 • Император Всероссийский',
+                comment: 'Непростые, сложные отношения. Он вернул меня из ссылки и пообещал быть моим личным цензором — но свобода под присмотром оказалась очень тесной.'
+            }
+        };
+
+        // Store resolved URLs here
+        const resolvedUrls = {};
+
+        // =========================================================================
+        // 2. WIKIPEDIA & COMMONS RELIABLE IMAGE LOADER
+        // =========================================================================
+        async function loadAllRealImages() {
+            const keys = Object.keys(mediaRegistry);
+            const titles = keys.map(k => mediaRegistry[k].wikiTitle);
+
+            // Batch query to Russian Wikipedia API
+            const wikiUrl = `https://ru.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=1000&redirects=1&titles=${encodeURIComponent(titles.join('|'))}`;
+
+            const titleToUrl = {};
+
+            try {
+                const response = await fetch(wikiUrl);
+                const data = await response.json();
+
+                if (data && data.query) {
+                    const normalizedMap = {};
+                    if (data.query.normalized) {
+                        data.query.normalized.forEach(n => { normalizedMap[n.from] = n.to; });
+                    }
+                    const redirectMap = {};
+                    if (data.query.redirects) {
+                        data.query.redirects.forEach(r => { redirectMap[r.from] = r.to; });
+                    }
+
+                    const pagesByTitle = {};
+                    if (data.query.pages) {
+                        Object.values(data.query.pages).forEach(page => {
+                            if (page.thumbnail && page.thumbnail.source) {
+                                pagesByTitle[page.title] = page.thumbnail.source;
+                            }
+                        });
+                    }
+
+                    keys.forEach(key => {
+                        let t = mediaRegistry[key].wikiTitle;
+                        if (normalizedMap[t]) t = normalizedMap[t];
+                        if (redirectMap[t]) t = redirectMap[t];
+                        if (pagesByTitle[t]) {
+                            titleToUrl[key] = pagesByTitle[t];
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Ошибка батч-запроса к Википедии, переходим к резервному поиску:', err);
+            }
+
+            // Apply found URLs immediately, and fallback to Wikimedia Commons for any missing
+            const fallbackPromises = keys.map(async (key) => {
+                if (titleToUrl[key]) {
+                    resolvedUrls[key] = titleToUrl[key];
+                    applyImageToDom(key, titleToUrl[key]);
+                } else {
+                    const fallbackUrl = await fetchCommonsFallback(mediaRegistry[key].commonsQuery);
+                    if (fallbackUrl) {
+                        resolvedUrls[key] = fallbackUrl;
+                        applyImageToDom(key, fallbackUrl);
+                    }
+                }
+            });
+
+            await Promise.allSettled(fallbackPromises);
+        }
+
+        async function fetchCommonsFallback(query) {
+            try {
+                const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=1000&gsrsearch=${encodeURIComponent(query)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data.query && data.query.pages) {
+                    const firstPage = Object.values(data.query.pages)[0];
+                    if (firstPage && firstPage.imageinfo && firstPage.imageinfo[0]) {
+                        return firstPage.imageinfo[0].thumburl || firstPage.imageinfo[0].url;
+                    }
+                }
+            } catch (err) {
+                console.warn('Commons fallback error for:', query, err);
+            }
+            return null;
+        }
+
+        function applyImageToDom(key, url) {
+            const imgs = document.querySelectorAll(`img[data-media-key="${key}"]`);
+            imgs.forEach(img => {
+                img.onload = () => {
+                    img.classList.add('loaded');
+                    if (img.parentElement) img.parentElement.classList.remove('img-shimmer');
+                };
+                img.src = url;
+            });
+        }
+
+        // =========================================================================
+        // 3. DATA: STATUSES, 9 BIOGRAPHY CHAPTERS, CLOSE CIRCLE
+        // =========================================================================
+        const statuses = [
+            "«Сейчас в Болдине — жду, пока снимут карантин, и дописываю восьмую главу „Онегина“»",
+            "«В Михайловском: за окном метель, пью чай с Ариной Родионовной и правлю „Бориса Годунова“»",
+            "«В Петербурге: разбираю рукописи для нового номера „Современника“»",
+            "«Только что вернулся с прогулки по Царскому Селу — осень в этом году невероятная»",
+            "«В Москве: собираюсь на бал, надеюсь увидеть Наталью Николаевну»"
+        ];
+
+        const chapters = [
+            {
+                id: 'ch-1',
+                num: 'Глава I',
+                years: '1799–1811',
+                title: 'Детство в Москве и Захарове',
+                paragraphs: [
+                    'Я родился 26 мая (6 июня по новому стилю) 1799 года в Москве, в Немецкой слободе. Семья у нас была старинная и шумная: со стороны отца — древний дворянский род Пушкиных, со стороны матери, Надежды Осиповны, — знаменитый «арап Петра Великого» Абрам Петрович Ганнибал. Своим африканским прадедом я всегда гордился и даже пытался написать о нём роман.',
+                    'Отец мой, Сергей Львович, был человеком светским, остроумным и обожал французскую литературу. Его огромная библиотека стала моей первой настоящей школой: ещё не достигнув десяти лет, я тайком перечитал Мольера, Вольтера и Плутарха. Дома у нас постоянно бывали писатели — Карамзин, Жуковский, мой дядя-поэт Василий Львович Пушкин. Споры о литературе я слышал буквально с колыбели.',
+                    'Признаюсь, в детстве я был довольно замкнутым и неуклюжим мальчишкой — родители даже переживали, что я слишком ленив. Всё менялось летом, когда нас увозили в подмосковное имение Захарово к бабушке Марии Алексеевне Ганнибал. Там, среди берёз и прудов, я впервые по-настоящему услышал живую русскую речь — от бабушки и моей доброй няни Арины Родионовны. Их сказки и песни навсегда остались в моей памяти и позже превратились в «Руслана и Людмилу» и «Сказку о царе Салтане».'
+                ],
+                quote: '«Что за прелесть эти сказки! Каждая есть поэма!» — из письма брату Льву.',
+                marginalia: 'Своё первое стихотворение я сочинил по-французски в восемь лет. Сестра Ольга тогда надо мной здорово посмеялась — критика была суровой, но полезной.',
+                mediaKeys: ['tropinin']
+            },
+            {
+                id: 'ch-2',
+                num: 'Глава II',
+                years: '1811–1817',
+                title: 'Царскосельский лицей',
+                paragraphs: [
+                    'В 1811 году меня, двенадцатилетнего подростка, привезли поступать в только что открывшийся Императорский Царскосельский лицей. Это было необычное учебное заведение: здесь не было телесных наказаний, нас учили думать свободно и готовили к государственной службе. Шесть лет в Царском Селе стали для меня настоящим домом — не зря я потом написал: «Отечество нам Царское Село».',
+                    'Учился я, честно говоря, неровно. По словесности и французскому был в числе лучших (за что получил прозвище «Француз»), а вот с математикой отношения не сложились. Бывало, вызовут к доске, я стою и молчу, и профессор Карцов со вздохом говорил: «Садитесь, Пушкин, пишите лучше стихи». Зато именно здесь я нашёл друзей на всю жизнь — Ивана Пущина, Антона Дельвига, Вильгельма Кюхельбекера. Наше лицейское братство оказалось крепче любых расстояний и ссылок.',
+                    'Самый памятный день тех лет — переводной экзамен 8 января 1815 года. На него приехал сам Гавриил Романович Державин, живой классик русской поэзии. Я вышел читать свои «Воспоминания в Царском Селе». Голос звенел, сердце колотилось. Старик Державин сначала дремал, но вдруг оживился, глаза его заблестели, и он чуть не расплакался. После чтения он хотел меня обнять, но я от волнения просто выбежал из зала. В том же 1814 году в журнале «Вестник Европы» уже вышло моё первое печатное стихотворение — «К другу стихотворцу».'
+                ],
+                quote: '«Друзья мои, прекрасен наш союз! Он, как душа, неразделим и вечен...» — «19 октября» (1825).',
+                marginalia: 'В Лицее у меня было ещё одно прозвище — «Смесь обезьяны с тигром». Обидно? Поначалу да, а потом я сам над этим смеялся.',
+                mediaKeys: ['lyceumPhoto', 'repinExam']
+            },
+            {
+                id: 'ch-3',
+                num: 'Глава III',
+                years: '1817–1820',
+                title: 'Петербургская молодость',
+                paragraphs: [
+                    'После выпуска из Лицея я попал в Петербург и был зачислен в Коллегию иностранных дел. Служба была непыльной, и вся моя энергия уходила на жизнь, театры, балы и литературу. Я вступил в остроумное литературное общество «Арзамас» (где получил прозвище «Сверчок») и в дружеский кружок «Зелёная лампа», где за бокалом шампанского мы спорили о театре, истории и будущем России.',
+                    'В марте 1820 года я закончил свою первую большую поэму — «Руслан и Людмила». Критики старой школы возмутились «простонародным» языком, зато читатели пришли в восторг. Самой дорогой наградой стал подарок Василия Андреевича Жуковского: он прислал мне свой портрет с надписью «Победителю-ученику от побеждённого учителя в тот высокоторжественный день, в который он окончил свою поэму „Руслан и Людмила“».',
+                    'Но молодость не знает осторожности. Вместе со сказочной поэмой по Петербургу в списках разошлись мои вольнолюбивые стихи — ода «Вольность», стихотворение «Деревня» и колкие эпиграммы на влиятельных сановников, включая графа Аракчеева. Весной 1820 года меня вызвал петербургский генерал-губернатор Милорадович. Мне грозила Сибирь или Соловки, и только благодаря заступничеству Карамзина, Жуковского и Чаадаева ссылку заменили «служебным переводом» на юг.'
+                ],
+                quote: '«Пока свободою горим, пока сердца для чести живы, мой друг, отчизне посвятим души прекрасные порывы!» — «К Чаадаеву» (1818).',
+                marginalia: 'К Милорадовичу я пришёл без страха и прямо в его кабинете по памяти записал целую тетрадь своих «крамольных» стихов. Генерал оценил честность.',
+                mediaKeys: ['kiprensky']
+            },
+            {
+                id: 'ch-4',
+                num: 'Глава IV',
+                years: '1820–1824',
+                title: 'Южная ссылка',
+                paragraphs: [
+                    'В мае 1820 года я выехал в Екатеринослав, под начало генерала Инзова. Там я почти сразу простудился, искупавшись в Днепре, и, к счастью, меня нашла проезжавшая мимо семья героя 1812 года — генерала Николая Николаевича Раевского. С ними я отправился на Кавказские минеральные воды, а затем в Крым. Несколько недель в Гурзуфе у Чёрного моря стали одними из самых светлых в моей жизни.',
+                    'Затем были три года в шумном и пёстром Кишинёве и год в солнечной, европейской Одессе. Южные впечатления перевернули моё творчество: одна за другой вышли романтические поэмы «Кавказский пленник», «Бахчисарайский фонтан», начаты «Цыганы». А в мае 1823 года в Кишинёве я написал первые строфы «Евгения Онегина» — тогда я ещё и не подозревал, что этот роман в стихах станет делом следующих семи лет.',
+                    'В Одессе мне жилось весело: итальянская опера, море, новые знакомства. Но отношения с моим новым начальником, новороссийским генерал-губернатором графом Михаилом Воронцовым, не сложились с самого начала. Он видел во мне мелкого чиновника и даже отправил в командировку «на саранчу», я отвечал ему едкими эпиграммами. Последней каплей стало моё частное письмо, перехваченное полицией, где я неосторожно упомянул об «уроках чистого афеизма». Летом 1824 года меня уволили со службы и сослали в родовое имение Михайловское.'
+                ],
+                quote: '«Прощай, свободная стихия! В последний раз передо мной ты катишь волны голубые и блещешь гордою красой...» — «К морю» (1824).',
+                marginalia: 'Отчёт о командировке «на саранчу» я сдал графу Воронцову в стихах: «Саранча летела, летела и села. Сидела, сидела, всё съела и вновь улетела». Граф юмора не оценил.',
+                mediaKeys: ['aivazovskySea']
+            },
+            {
+                id: 'ch-5',
+                num: 'Глава V',
+                years: '1824–1826',
+                title: 'Два года в Михайловском',
+                paragraphs: [
+                    'Приезд в псковскую деревню оказался тяжёлым: отец согласился на официальный надзор за мной, мы крупно поссорились, и вскоре вся семья уехала, оставив меня в Михайловском наедине с няней Ариной Родионовной. Поначалу казалось, что я заперт в глухой клетке. Но именно эта тишина и уединение подарили мне удивительную творческую свободу.',
+                    'Днём я много ходил пешком с тяжёлой железной тростью, купался в реке Сороти до поздней осени и заглядывал к соседям в Тригорское, где летом 1825 года встретил Анну Петровну Керн — так родилось «Я помню чудное мгновенье». А долгими зимними вечерами мы с Ариной Родионовной пили чай, слушали вой метели и вспоминали народные сказки. В январе 1825 года случилось настоящее чудо: во двор влетели сани, и из них выскочил Иван Пущин — он рискнул приехать к ссыльному другу, привёз шампанское и список грибоедовского «Горя от ума».',
+                    'За два года в Михайловском я написал историческую трагедию «Борис Годунов», центральные главы «Евгения Онегина», поэму «Граф Нулин» и около сотни стихотворений. Но в декабре 1825 года до моей глуши дошли страшные вести: восстание на Сенатской площади, аресты, а затем — казнь пятерых декабристов и каторга для многих моих близких друзей, включая Пущина и Кюхельбекера. Это был один из самых горьких ударов в моей жизни.'
+                ],
+                quote: '«Буря мглою небо кроет, вихри снежные крутя; то, как зверь, она завоет, то заплачет, как дитя...» — «Зимний вечер» (1825).',
+                marginalia: 'Когда я дописал «Бориса Годунова», то от радости хлопал в ладоши и кричал на весь пустой дом: «Ай да Пушкин! Ай да сукин сын!»',
+                mediaKeys: ['mikhailovskoePhoto', 'geMikhailovskoe']
+            },
+            {
+                id: 'ch-6',
+                num: 'Глава VI',
+                years: '1826–1829',
+                title: 'Возвращение, император и поиск дома',
+                paragraphs: [
+                    'В начале сентября 1826 года в Михайловское неожиданно прискакал фельдъегерь с приказом немедленно доставить меня в Москву к новому императору Николаю I. Прямо с дороги, в пыльном дорожном платье, меня привели в Чудов дворец в Кремле. Разговор шёл с глазу на глаз и длился почти два часа. На прямой вопрос царя, где бы я был 14 декабря, окажись в Петербурге, я ответил честно: «В рядах мятежников».',
+                    'Николай I простил меня, освободил от ссылки и произнёс фразу, которая поначалу показалась мне спасением: «Отныне я сам буду твоим цензором». Москва встретила меня с невероятным восторгом — когда я вошёл в театр, публика смотрела не на сцену, а в мою сторону. Но скоро выяснилось, что «царская цензура» на деле означает постоянный контроль со стороны шефа жандармов Бенкендорфа. Каждую поездку и каждую публикацию приходилось согласовывать.',
+                    'Эти годы прошли в постоянных разъездах: Москва, Петербург, Тверская губерния, а в 1829 году я самовольно уехал на Кавказ, в действующую армию, дошёл до турецкого города Арзрума и написал об этом путевые заметки. Но главное событие произошло раньше — зимой 1828–1829 годов на московском балу у танцмейстера Йогеля. Там я впервые увидел шестнадцатилетнюю Наталью Николаевну Гончарову в белом воздушном платье с золотым обручем на голове. В ту же минуту я понял, что моя прежняя холостяцкая жизнь закончилась.'
+                ],
+                quote: '«Я влюблён, я очарован, словом — я огончарован!» — из письма друзьям.',
+                marginalia: 'Весной 1829 года я сделал Наталье Николаевне предложение, но получил уклончивый ответ от её матери. От отчаяния я тогда и умчался на Кавказ — а через год всё-таки добился согласия.',
+                mediaKeys: ['goncharova']
+            },
+            {
+                id: 'ch-7',
+                num: 'Глава VII',
+                years: '1830',
+                title: 'Болдинская осень',
+                paragraphs: [
+                    'В сентябре 1830 года я поехал в нижегородское имение Болдино, чтобы оформить выделенную мне отцом деревню Кистенёвку — нужно было уладить денежные дела перед свадьбой. Я рассчитывал управиться за две-три недели и вернуться в Москву к невесте. Но вмешалась судьба: в округе вспыхнула эпидемия холеры, дороги перекрыли карантинными заставами, и я оказался заперт в Болдине на три долгих месяца.',
+                    'Кругом была глубокая осень — дождь, жёлтые листья, тревожные письма из Москвы и полная неизвестность. И вдруг на меня нашло вдохновение такой силы, какого я не испытывал никогда прежде. Я писал с утра до ночи, едва успевая менять перья. Тоска по Наташе и тревога за будущее каким-то чудесным образом превращались в кристально ясные строки.',
+                    'Оглядываясь назад, я сам удивляюсь тому, что успел сделать за ту одну осень: завершил «Евгения Онегина», написал все пять «Повестей Белкина» (мой первый большой успех в прозе!), четыре «Маленькие трагедии» («Скупой рыцарь», «Моцарт и Сальери», «Каменный гость», «Пир во время чумы»), поэму «Домик в Коломне», «Сказку о попе и о работнике его Балде» и около тридцати стихотворений, среди которых «Бесы», «Элегия» и «Прощание». Болдинская осень стала вершиной моей творческой жизни.'
+                ],
+                quote: '«Но не хочу, о други, умирать; я жить хочу, чтоб мыслить и страдать...» — «Элегия» (8 сентября 1830, Болдино).',
+                marginalia: 'Осень вообще всегда была моим лучшим временем года: зимой я мёрзну, летом страдаю от пыли и комаров, а вот с первыми осенними холодами голова становится удивительно ясной.',
+                mediaKeys: ['boldinoPhoto']
+            },
+            {
+                id: 'ch-8',
+                num: 'Глава VIII',
+                years: '1831–1836',
+                title: 'Семья, Петербург и «Современник»',
+                paragraphs: [
+                    '18 февраля 1831 года мы с Натальей Николаевной обвенчались в московской церкви Большого Вознесения у Никитских ворот. Признаюсь, я человек суеверный, и когда во время венчания у меня упало кольцо, а затем погасла свеча, сердце неприятно сжалось. Но первые годы нашей семейной жизни были по-настоящему счастливыми. Лето 1831 года мы провели в Царском Селе, где я сдружился с молодым Николаем Гоголем, а затем переехали в Петербург. Один за другим у нас родились четверо прекрасных детей: Маша, Саша, Гриша и маленькая Наташа.',
+                    'В эти годы меня всё больше увлекали история и проза. Я получил доступ к государственным архивам, ездил по следам пугачёвского бунта в Оренбург и Казань, написал «Историю Пугачёва» и роман «Капитанская дочка», а также «Пиковую даму» и «Медного всадника». В 1836 году сбылась моя давняя мечта — я основал собственный литературный журнал «Современник», куда привлёк лучшие умы эпохи.',
+                    'Однако жизнь в столице становилась всё тяжелее. В конце 1833 года император пожаловал мне придворное звание камер-юнкера — чин, который обычно дают восемнадцатилетним мальчишкам. В свои тридцать четыре года я воспринял это как оскорбление, прекрасно понимая, что сделано это лишь для того, чтобы моя красавица-жена могла бывать на придворных балах. Росли долги, типография требовала денег, цензура резала тексты, а вокруг нашей семьи всё плотнее сгущались светские сплетни.'
+                ],
+                quote: '«На свете счастья нет, но есть покой и воля. Давно завидная мечтается мне доля...» — 1834 год.',
+                marginalia: 'Я мечтал уехать с семьёй в деревню на несколько лет, спокойно писать и расплатиться с долгами, но в отставку меня так и не отпустили — пригрозив закрыть доступ к архивам.',
+                mediaKeys: ['moikaPhoto']
+            },
+            {
+                id: 'ch-9',
+                num: 'Глава IX · Эпилог',
+                years: 'Ноябрь 1836 — Январь 1837',
+                title: 'Последняя зима на Мойке',
+                paragraphs: [
+                    'Осенью 1836 года мы переехали в просторную квартиру на набережной Мойки, 12. Утром 4 ноября несколько моих знакомых получили по почте подлый анонимный пасквиль на французском языке, оскорблявший честь моей жены и моё имя. Я сразу понял, кто стоит за этой травлей: французский кавалергард Жорж Дантес, навязчиво ухаживавший за Натальей Николаевной, и его приёмный отец, нидерландский посланник барон Геккерн.',
+                    'Сначала дуэль удалось отложить — Дантес неожиданно женился на сестре моей жены, Екатерине Гончаровой. Но грязные сплетни и демонстративные оскорбления в свете не прекратились. В январе 1837 года я отправил барону Геккерну резкое письмо, после которого поединок стал неизбежен. Другого способа защитить честь семьи и собственное достоинство у меня не оставалось.',
+                    '<span class="inline-block mt-2 px-3 py-1 rounded-md bg-paperDark text-burgundy text-xs font-semibold uppercase tracking-wider mb-2">От редакции и друзей поэта</span><br>27 января (8 февраля) 1837 года около пяти часов вечера на окраине Петербурга, у Чёрной речки, состоялась дуэль. Дантес выстрелил первым, смертельно ранив Александра Сергеевича. Упав в снег, Пушкин нашёл в себе силы сделать ответный выстрел и ранил противника в руку. Поэта привезли домой, на Мойку, 12.',
+                    'Два дня он держался с поразительным мужеством, стараясь не пугать жену и успокаивая друзей — Василия Жуковского, Петра Вяземского, Александра Тургенева и врача Владимира Даля, не отходившего от его постели. Перед самой кончиной Пушкин обвёл взглядом полки своего кабинета и тихо произнёс: «Прощайте, друзья!». 29 января (10 февраля) 1837 года в 14:45 его сердце остановилось. К дому на Мойке пришли десятки тысяч людей — вся Россия прощалась со своим первым поэтом.'
+                ],
+                quote: '«Нет, весь я не умру — душа в заветной лире мой прах переживёт и тленья убежит...» — «Я памятник себе воздвиг нерукотворный...» (1836).',
+                marginalia: 'Солнце русской поэзии закатилось — написал тогда в некрологе Владимир Одоевский. Но живой голос Пушкина продолжает звучать и двести лет спустя.',
+                mediaKeys: ['naumovDuel'],
+                isEpilogue: true
+            }
+        ];
+
+        const closeCircle = [
+            {
+                mediaKey: 'goncharova',
+                name: 'Наталья Гончарова',
+                role: 'Жена, мать четверых детей',
+                text: 'Моя главная любовь и тихая гавань. В свете все восхищались её красотой, а я больше всего ценил её доброту, кротость и искренность. Без неё последние шесть лет моей жизни были бы немыслимы.'
+            },
+            {
+                mediaKey: 'pushchin',
+                name: 'Иван Пущин',
+                role: 'Лицейский друг, декабрист',
+                text: 'Мой «первый друг, мой друг бесценный». Единственный, кто не побоялся приехать ко мне в ссылку в Михайловское. Когда его самого отправили в Сибирь, я послал ему туда стихи — и знал, что наша дружба сильнее любых преград.'
+            },
+            {
+                mediaKey: 'zhukovsky',
+                name: 'Василий Жуковский',
+                role: 'Поэт, старший друг и наставник',
+                text: 'Удивительно светлый человек. Он искренне радовался моим успехам, первым назвал меня «победителем-учеником», хлопотал за меня перед царями и был рядом в самые последние часы на Мойке.'
+            },
+            {
+                mediaKey: 'derzhavin',
+                name: 'Гавриил Державин',
+                role: 'Великий поэт XVIII века',
+                text: 'Мы виделись всего один раз — на лицейском экзамене 1815 года, но та встреча определила мою судьбу. Старик Державин услышал в моих юношеских стихах будущее русской поэзии и словно передал мне эстафету.'
+            },
+            {
+                mediaKey: 'gogol',
+                name: 'Николай Гоголь',
+                role: 'Писатель, младший друг',
+                text: 'Редкий самородок и невероятный рассказчик. Как только я прочёл его «Вечера на хуторе близ Диканьки», сразу понял: в русскую литературу пришёл гений. Я с радостью подсказал ему сюжеты и «Ревизора», и «Мёртвых душ».'
+            },
+            {
+                mediaKey: 'nicholasI',
+                name: 'Император Николай I',
+                role: 'Российский император',
+                text: 'Сложные, противоречивые отношения. Он вернул меня из ссылки и назвался моим личным цензором, но на деле это превратилось в золотую клетку. Мы оба были людьми с твёрдым характером — и понимали друг друга далеко не всегда.'
+            }
+        ];
+
+        // Default Guestbook Comments (Modern Russian)
+        const defaultComments = [
+            {
+                id: 'init-1',
+                name: 'Иван Пущин',
+                date: '19 октября • День Лицея',
+                message: 'Саша, привет! Отличная идея завести блог. Как там в Болдине, карантин ещё не сняли? Если выберешься в Петербург — заходи, обсудим твою восьмую главу.',
+                reply: 'Жанно, дорогой! Рад тебя здесь видеть. Карантин пока держит, но зато работа идёт так, как давно не шла. Как только откроют дороги — первым делом к тебе!'
+            },
+            {
+                id: 'init-2',
+                name: 'Николай Гоголь',
+                date: 'Вчера, 21:15',
+                message: 'Александр Сергеевич, добрый вечер! «Ревизор» уже почти готов, но душа просит чего-то ещё более масштабного. Нет ли у вас в запасе ещё одного хорошего сюжета?',
+                reply: 'Николай Васильевич, для вас — всегда! Есть у меня отличная история про предприимчивого господина, который скупает по губернии мёртвые души. Заходите на чай — расскажу в подробностях, у вас выйдет шедевр.'
+            }
+        ];
+
+        // =========================================================================
+        // 4. RENDERING & INTERACTIVITY
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            setupMobileMenu();
+            setupStatusSwitcher();
+            renderBiography();
+            renderGallery('all');
+            renderCloseCircle();
+            setupGalleryFilters();
+            setupGuestbook();
+            setupLightbox();
+            setupScrollTracking();
+
+            // Fetch all real Wikipedia/Commons images
+            loadAllRealImages();
+        });
+
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+            menu.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => menu.classList.add('hidden'));
+            });
+        }
+
+        function setupStatusSwitcher() {
+            let idx = 0;
+            const textEl = document.getElementById('statusText');
+            document.getElementById('switchStatusBtn').addEventListener('click', () => {
+                idx = (idx + 1) % statuses.length;
+                textEl.style.opacity = '0';
+                setTimeout(() => {
+                    textEl.textContent = statuses[idx];
+                    textEl.style.opacity = '1';
+                }, 150);
+            });
+            textEl.style.transition = 'opacity 0.2s ease';
+        }
+
+        function renderBiography() {
+            const desktopNav = document.getElementById('desktopChapterNav');
+            const mobileNav = document.getElementById('mobileChapterNav');
+            const container = document.getElementById('chaptersContainer');
+
+            chapters.forEach((ch, index) => {
+                // Desktop TOC link
+                const dLink = document.createElement('a');
+                dLink.href = `#${ch.id}`;
+                dLink.dataset.chapterId = ch.id;
+                dLink.className = `chapter-nav-link block px-3 py-2 rounded-lg text-xs border-l-2 border-transparent text-inkSoft hover:text-burgundy hover:bg-paperDark/60 transition-colors ${index === 0 ? 'active' : ''}`;
+                dLink.innerHTML = `<span class="block text-[10px] uppercase tracking-wider text-muted">${ch.years}</span><span class="block mt-0.5 leading-snug">${ch.title}</span>`;
+                desktopNav.appendChild(dLink);
+
+                // Mobile TOC pill
+                const mLink = document.createElement('a');
+                mLink.href = `#${ch.id}`;
+                mLink.dataset.chapterId = ch.id;
+                mLink.className = `chapter-nav-link shrink-0 px-3 py-1.5 rounded-full text-xs border border-bronzeLight/80 text-inkSoft whitespace-nowrap transition-colors ${index === 0 ? 'active' : ''}`;
+                mLink.textContent = `${index + 1}. ${ch.years}`;
+                mobileNav.appendChild(mLink);
+
+                // Chapter Article Card
+                const article = document.createElement('article');
+                article.id = ch.id;
+                article.className = `scroll-mt-28 bg-paperCard rounded-2xl border ${ch.isEpilogue ? 'border-burgundy/40' : 'border-bronzeLight/70'} p-6 sm:p-10 shadow-sm space-y-6`;
+
+                const paragraphsHtml = ch.paragraphs.map(p => `<p class="font-serif text-base sm:text-[17px] leading-relaxed text-inkSoft">${p}</p>`).join('');
+
+                // Media Grid inside Chapter (1 or 2 real images)
+                const mediaGridClass = ch.mediaKeys.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 max-w-xl';
+                const mediaHtml = ch.mediaKeys.map(key => {
+                    const item = mediaRegistry[key];
+                    return `
+                        <figure class="group cursor-pointer" onclick="openLightboxByKey('${key}')">
+                            <div class="relative aspect-[4/3] rounded-xl overflow-hidden border border-bronzeLight/80 img-shimmer bg-paperDark">
+                                <img data-media-key="${key}" alt="${item.title}" class="wiki-img w-full h-full object-cover group-hover:scale-[1.03]">
+                                <div class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-ink/70 text-paper text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Увеличить ↗
+                                </div>
+                            </div>
+                            <figcaption class="mt-2.5 text-xs text-muted leading-snug">
+                                <strong class="text-ink font-semibold">${item.title}</strong> — ${item.meta}
+                            </figcaption>
+                        </figure>
+                    `;
+                }).join('');
+
+                article.innerHTML = `
+                    <div class="space-y-2 border-b border-bronzeLight/50 pb-5">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-paperDark text-burgundy text-xs font-bold uppercase tracking-wider">${ch.num}</span>
+                            <span class="text-xs font-semibold text-muted">${ch.years}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">${ch.title}</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${paragraphsHtml}
+                    </div>
+
+                    <!-- Quote Callout -->
+                    <blockquote class="border-l-4 border-burgundy bg-paper rounded-r-xl p-4 sm:p-5 my-6">
+                        <p class="font-display italic text-lg sm:text-xl text-ink leading-snug">${ch.quote}</p>
+                    </blockquote>
+
+                    <!-- Real Images for this Chapter -->
+                    <div class="grid ${mediaGridClass} gap-5 pt-2">
+                        ${mediaHtml}
+                    </div>
+
+                    <!-- Marginalia Note («На полях») -->
+                    <div class="mt-6 pt-5 border-t border-bronzeLight/50 flex items-start gap-3">
+                        <span class="shrink-0 px-2.5 py-1 rounded-md bg-bronze/20 text-ink text-[11px] font-bold uppercase tracking-wider">
+                            На полях
+                        </span>
+                        <p class="text-sm text-inkSoft italic leading-relaxed">${ch.marginalia}</p>
+                    </div>
+                `;
+
+                container.appendChild(article);
+            });
+        }
+
+        function renderGallery(filter) {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+
+            const galleryKeys = Object.keys(mediaRegistry).filter(key => {
+                const type = mediaRegistry[key].type;
+                if (type === 'person') return false; // People are in Close Circle
+                if (filter === 'all') return true;
+                return type === filter;
+            });
+
+            galleryKeys.forEach(key => {
+                const item = mediaRegistry[key];
+                const card = document.createElement('div');
+                card.className = 'group bg-paperCard rounded-2xl border border-bronzeLight/70 overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col';
+                card.onclick = () => openLightboxByKey(key);
+
+                const badgeText = item.type === 'place' ? 'Реальное место' : 'Картина';
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden img-shimmer bg-paperDark">
+                        <img data-media-key="${key}" alt="${item.title}" class="wiki-img w-full h-full object-cover group-hover:scale-105">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-paper/90 backdrop-blur-sm text-ink text-[11px] font-semibold shadow-sm">
+                            ${badgeText}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-ink leading-snug group-hover:text-burgundy transition-colors">${item.title}</h3>
+                            <p class="text-xs text-muted mt-1">${item.meta}</p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-inkSoft line-clamp-2 pt-2 border-t border-bronzeLight/40">${item.comment}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                // If URL is already resolved, apply immediately
+                if (resolvedUrls[key]) {
+                    applyImageToDom(key, resolvedUrls[key]);
+                }
+            });
+        }
+
+        function setupGalleryFilters() {
+            const buttons = document.querySelectorAll('.gallery-filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-ink', 'text-paper', 'shadow-sm');
+                        b.classList.add('text-inkSoft');
+                    });
+                    btn.classList.add('bg-ink', 'text-paper', 'shadow-sm');
+                    btn.classList.remove('text-inkSoft');
+                    renderGallery(btn.dataset.filter);
+                });
+            });
+        }
+
+        function renderCloseCircle() {
+            const grid = document.getElementById('circleGrid');
+            closeCircle.forEach(person => {
+                const card = document.createElement('div');
+                card.className = 'bg-paperCard rounded-2xl border border-bronzeLight/70 p-5 shadow-sm flex flex-col space-y-4';
+                card.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-bronze/60 shrink-0 img-shimmer cursor-pointer"
+                             onclick="openLightboxByKey('${person.mediaKey}')">
+                            <img data-media-key="${person.mediaKey}" alt="${person.name}" class="wiki-img w-full h-full object-cover object-top">
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-ink leading-tight">${person.name}</h3>
+                            <p class="text-xs font-medium text-burgundy mt-0.5">${person.role}</p>
+                        </div>
+                    </div>
+                    <p class="font-serif text-sm text-inkSoft leading-relaxed">${person.text}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // 5. LIGHTBOX
+        // =========================================================================
+        function openLightboxByKey(key) {
+            const item = mediaRegistry[key];
+            if (!item) return;
+
+            const imgEl = document.getElementById('lightboxImg');
+            imgEl.src = resolvedUrls[key] || '';
+            imgEl.alt = item.title;
+
+            document.getElementById('lightboxBadge').textContent =
+                item.type === 'place' ? 'Реальная фотография' :
+                item.type === 'person' ? 'Портрет' : 'Историческое полотно';
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxMeta').textContent = item.meta;
+            document.getElementById('lightboxComment').textContent = item.comment;
+
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function setupLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            const closeBtn = document.getElementById('closeLightboxBtn');
+
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            closeBtn.addEventListener('click', close);
+            modal.addEventListener('click', e => { if (e.target === modal) close(); });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+            });
+        }
+
+        // =========================================================================
+        // 6. SCROLL PROGRESS & ACTIVE CHAPTER HIGHLIGHT
+        // =========================================================================
+        function setupScrollTracking() {
+            const progressBar = document.getElementById('readingProgress');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+            }, { passive: true });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        document.querySelectorAll('.chapter-nav-link').forEach(link => {
+                            link.classList.toggle('active', link.dataset.chapterId === id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-20% 0px -65% 0px' });
+
+            chapters.forEach(ch => {
+                const el = document.getElementById(ch.id);
+                if (el) observer.observe(el);
+            });
+        }
+
+        // =========================================================================
+        // 7. GUESTBOOK WITH SMART PUSHKIN REPLIES & LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'pushkin_blog_comments_v2';
+
+        function getStoredComments() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return [...defaultComments];
+        }
+
+        function saveComments(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function generateSmartReply(message) {
+            const t = message.toLowerCase();
+
+            if (t.includes('стих') || t.includes('поэз') || t.includes('рифм') || t.includes('онегин')) {
+                return 'Спасибо на добром слове! Главное в стихах — не красивость, а точность чувства. Если строчка тронула — значит, всё было не зря.';
+            }
+            if (t.includes('люб') || t.includes('наташ') || t.includes('натал') || t.includes('сердц')) {
+                return 'Любовь — лучшее, что может случиться с человеком. Берегите тех, кто вам дорог, и не откладывайте тёплые слова на потом.';
+            }
+            if (t.includes('школ') || t.includes('учеб') || t.includes('учёб') || t.includes('экзам') || t.includes('математ')) {
+                return 'Держитесь! Я сам в Лицее с математикой мучился, но учение и хорошие друзья всегда выручают. Удачи на экзаменах — всё обязательно получится!';
+            }
+            if (t.includes('осен') || t.includes('болдин') || t.includes('погод')) {
+                return 'Осень — моё любимое время года. Когда воздух становится свежим и шуршат листья, думается и работается лучше всего.';
+            }
+            if (t.includes('книг') || t.includes('чита') || t.includes('литератур')) {
+                return 'Чтение — вот лучшее учение. Хорошая книга способна заменить целое путешествие и подарить умного собеседника.';
+            }
+            if (t.includes('дуэл') || t.includes('дантес') || t.includes('чёрн') || t.includes('черн')) {
+                return 'Тяжёлая тема, не буду скрывать. Но я всегда считал, что честь и достоинство семьи дороже спокойной жизни.';
+            }
+            if (t.includes('деньг') || t.includes('долг') || t.includes('работ')) {
+                return 'Ох, как я вас понимаю! «Не продаётся вдохновенье, но можно рукопись продать». Желаю, чтобы ваш труд всегда достойно ценили.';
+            }
+            if (t.includes('привет') || t.includes('здравств') || t.includes('добр')) {
+                return 'Приветствую вас! Очень рад, что заглянули на мою страницу. Располагайтесь, читайте, и заходите почаще!';
+            }
+
+            const general = [
+                'Большое спасибо за сообщение! Приятно видеть, что в XXI веке люди так же живо интересуются историей и литературой.',
+                'От души благодарю за тёплые слова! Желаю вам вдохновения, ясных мыслей и верных друзей рядом.',
+                'Рад знакомству! Пусть в вашей жизни будет побольше светлых глав и поводов для искренней улыбки.'
+            ];
+            return general[Math.floor(Math.random() * general.length)];
+        }
+
+        function renderComments(list) {
+            const container = document.getElementById('guestbookList');
+            container.innerHTML = '';
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-paperCard rounded-2xl border border-bronzeLight/70 p-5 sm:p-6 shadow-sm space-y-4';
+                card.innerHTML = `
+                    <div class="flex items-baseline justify-between gap-2 border-b border-bronzeLight/40 pb-2.5">
+                        <span class="font-display font-bold text-lg text-ink">${escapeHtml(item.name)}</span>
+                        <span class="text-xs text-muted">${escapeHtml(item.date)}</span>
+                    </div>
+                    <p class="text-sm sm:text-base text-inkSoft leading-relaxed">${escapeHtml(item.message)}</p>
+                    <div class="bg-paper rounded-xl p-4 border-l-4 border-burgundy space-y-1">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-burgundy">
+                            Александр Пушкин ответил:
+                        </span>
+                        <p class="font-serif text-sm sm:text-base text-ink leading-relaxed">${escapeHtml(item.reply)}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setupGuestbook() {
+            let comments = getStoredComments();
+            renderComments(comments);
+
+            const form = document.getElementById('guestbookForm');
+            const nameInput = document.getElementById('guestName');
+            const msgInput = document.getElementById('guestMessage');
+            const errorEl = document.getElementById('formError');
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const name = nameInput.value.trim();
+                const message = msgInput.value.trim();
+
+                if (!name || !message) {
+                    errorEl.textContent = 'Пожалуйста, укажите имя и напишите сообщение.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+
+                errorEl.classList.add('hidden');
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+                const newEntry = {
+                    id: 'msg-' + Date.now(),
+                    name,
+                    date: `Сегодня, ${timeStr}`,
+                    message,
+                    reply: generateSmartReply(message)
+                };
+
+                comments = [newEntry, ...comments];
+                saveComments(comments);
+                renderComments(comments);
+
+                nameInput.value = '';
+                msgInput.value = '';
+            });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
